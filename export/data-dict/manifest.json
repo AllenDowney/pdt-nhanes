@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.2",
- "inputs_sha256": "a6a92f5a755e1db3cd9b70035be5588d64d58b19c3dcb3c772f391c961fd4dfe",
- "generator_sha256": "6708a578169493f69fc6f399572ef26b8ef504c92cfe881d96369c48f83bc0cd",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "f20db27ebf771de9e83276bb623234cd7253c1f7a483cd6bea494bf6b4639960",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nhanes",
  "spec": "0.1.0",
  "files": [
@@ -16,9 +16,10 @@
    "variables": 86,
    "untyped": 4,
    "availability": 85,
-   "provenance_fields": 344,
+   "provenance_fields": 574,
    "numeric_code_labels": 62,
    "missing_codes": 130,
+   "links": 109,
    "derived": 15
   },
   "2017-2020": {
@@ -26,9 +27,10 @@
    "variables": 64,
    "untyped": 4,
    "availability": 63,
-   "provenance_fields": 256,
+   "provenance_fields": 431,
    "numeric_code_labels": 44,
    "missing_codes": 88,
+   "links": 109,
    "derived": 15
   },
   "2021-2023": {
@@ -36,9 +38,10 @@
    "variables": 63,
    "untyped": 4,
    "availability": 62,
-   "provenance_fields": 252,
-   "numeric_code_labels": 44,
-   "missing_codes": 89,
+   "provenance_fields": 424,
+   "numeric_code_labels": 43,
+   "missing_codes": 90,
+   "links": 109,
    "derived": 15
   }
  }
