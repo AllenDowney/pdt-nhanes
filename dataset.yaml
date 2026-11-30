@@ -14,6 +14,7 @@ publisher:
 url: https://wwwn.cdc.gov/nchs/nhanes/
 scope: 'four files of each cycle, each taken whole: demographics and sample weights, the depression screener (PHQ-9),
   body measures, and glycohemoglobin'
+scope_unit: files
 description: NHANES is NCHS's survey of the health and nutrition of the US civilian noninstitutionalized population.
   It combines a household interview with a physical examination and laboratory tests in a mobile examination center
   (MEC), and is released in two-year cycles of separate files, one row per participant, that join on the participant's
