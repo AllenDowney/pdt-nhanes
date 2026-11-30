@@ -24,6 +24,8 @@ description: NHANES is NCHS's survey of the health and nutrition of the US civil
 citation: 'Centers for Disease Control and Prevention (CDC). National Center for Health Statistics (NCHS). National
   Health and Nutrition Examination Survey Data. Hyattsville, MD: U.S. Department of Health and Human Services, Centers
   for Disease Control and Prevention, [cycle, e.g. 2021-2023], [the URL of the data file''s documentation page].'
+citation_note: NCHS's form, from its citation page; the fill-ins for its "[appropriate year][web URL]" are
+  pdt-nhanes's suggestion.
 terms:
   url: https://www.cdc.gov/nchs/policy/data-user-agreement.html
   summary: The NCHS Data User Agreement for public-use files restricts use to statistical reporting and analysis
@@ -377,7 +379,8 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS (GHB_L): the phlebotomy weight WTPH2YR, in this file, "should be used for analyses that use variables
+      note: 'NCHS (GHB_L) added WTPH2YR because phlebotomy nonresponse differed by age group and race/ethnicity
+        (about 67% of examined children 1-17 gave blood, 95% of examined adults). The phlebotomy weight WTPH2YR, in this file, "should be used for analyses that use variables
         derived from blood analytes"; it is 0 for eligible participants who gave no blood sample. In the data, 6,750
         rows have a positive WTPH2YR and 449 have 0; 35 of the 6,750 have no LBXGH value. The strata and PSUs are
         in the demographics file; join on SEQN. The laboratory instrument changed during the cycle (Tosoh G8 to

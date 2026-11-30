@@ -377,8 +377,18 @@ CYCLE_NOTES = [
      "codebook entries don't show either change."),
     ("2017-2020", "2021-2023", "ghb", ("LBXGH",),
      "GHB_L: the laboratory instrument changed during August 2021-August 2023, from the Tosoh G8 to the Bio-Rad D-100. "
-     "In NCHS's bridging study of 201 samples, the Tosoh G8 read 2.3% higher on average (correlation 0.999), and NCHS "
-     "didn't adjust the results. The file doesn't say which instrument measured each sample."),
+     "In NCHS's bridging study of 201 samples, the Tosoh G8 read 2.3% higher on average (correlation 0.999). NCHS: "
+     "\"No substantial differences were found between results from the two instruments\"; the 2.3% \"is below the total "
+     "allowable error of 3%\", so the data \"did not have to be adjusted\". The file doesn't say which instrument "
+     "measured each sample."),
+    ("2015-2016", "2017-2020", "demo", ("SDMVSTRA", "SDMVPSU"),
+     "Stratum numbers don't repeat across cycles: 119-133 (15 strata, PSUs 1-2) in 2015-2016 and 149-172 (24 strata, "
+     "PSUs 1-3) in 2017-March 2020 (checked in the data, 2026-11-29)."),
+    ("2017-2020", "2021-2023", "demo", ("SDMVSTRA", "SDMVPSU"),
+     "Stratum numbers don't repeat across cycles: 149-172 (24 strata, PSUs 1-3) in 2017-March 2020 and 173-187 (15 "
+     "strata, PSUs 1-2) in 2021-2023 (checked in the data, 2026-11-29). DEMO_L: \"notable design changes were made to "
+     "adapt to the pandemic environment, including no person-level oversampling by race and Hispanic origin and "
+     "income\"; \"person-level oversampling based on age group was added.\""),
 ]
 SEQN_NOTE = ("SEQN numbers participants within a cycle, and no SEQN value occurs in two cycles (checked in the data, "
              "2026-11-29: 83732-93702 in 2015-2016, 109263-124822 in 2017-2020, 130378-142310 in 2021-2023). The link "
