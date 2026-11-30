@@ -91,8 +91,8 @@ releases:
     - nhanes-2015-2016-demo-data
     key:
     - SEQN
-    description: 'One row per participant in the cycle, interviewed and in most cases examined: RIDSTATR
-      says which. It holds the sample weights and the variance strata and PSUs that every other file uses.'
+    description: 'One row per participant in the cycle, interviewed and in most cases examined: RIDSTATR says which.
+      It holds the sample weights and the variance strata and PSUs that every other file uses.'
   - id: dpq
     label: Depression screener (PHQ-9)
     sources:
@@ -105,9 +105,9 @@ releases:
       - SEQN
       table: demo
       description: the participant's row in the demographics file
-    description: One row per examined participant aged 18 and older who was eligible for the depression screener, asked at the MEC;
-      participants who needed a proxy or an interpreter weren't asked. NCHS releases 12-17-year-olds' answers only
-      through its Research Data Center.
+    description: One row per examined participant aged 18 and older who was eligible for the depression screener,
+      which interviewers asked at the MEC (CAPI); participants who needed a proxy weren't asked. NCHS releases 12-17-year-olds'
+      answers only through its Research Data Center.
     design:
       weights:
       - WTMEC2YR
@@ -116,8 +116,8 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMEC2YR), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: 'NCHS (DPQ_I): "The NHANES full sample 2-Year MEC Exam Weights (WTMEC2YR) should be used". WTMEC2YR,
+        the strata and the PSUs are in the demographics file; join on SEQN.'
   - id: bmx
     label: Body measures (examination)
     sources:
@@ -139,8 +139,8 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMEC2YR), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: 'NCHS (BMX_I): "The NHANES examination sample weights should be used to analyze the body measures data":
+        WTMEC2YR. It, the strata and the PSUs are in the demographics file; join on SEQN.'
   - id: ghb
     label: Glycohemoglobin (laboratory)
     sources:
@@ -162,8 +162,9 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMEC2YR), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: 'GHB_I names no weight: it says the strata and PSUs (SDMVSTRA, SDMVPSU) are in the demographics file
+        and refers to NCHS''s Analytic Guidelines. The blood was drawn at the MEC, so pdt-nhanes reads WTMEC2YR,
+        the MEC exam weight in the demographics file, as the weight to use (a judgment, 2026-11-29). Join on SEQN.'
 - id: 2017-2020
   label: NHANES 2017-March 2020 pre-pandemic
   status: current
@@ -194,8 +195,8 @@ releases:
     - nhanes-2017-2020-demo-data
     key:
     - SEQN
-    description: 'One row per participant in the cycle, interviewed and in most cases examined: RIDSTATR
-      says which. It holds the sample weights and the variance strata and PSUs that every other file uses.'
+    description: 'One row per participant in the cycle, interviewed and in most cases examined: RIDSTATR says which.
+      It holds the sample weights and the variance strata and PSUs that every other file uses.'
   - id: dpq
     label: Depression screener (PHQ-9)
     sources:
@@ -208,9 +209,9 @@ releases:
       - SEQN
       table: demo
       description: the participant's row in the demographics file
-    description: One row per examined participant aged 18 and older who was eligible for the depression screener, asked at the MEC;
-      participants who needed a proxy or an interpreter weren't asked. NCHS releases 12-17-year-olds' answers only
-      through its Research Data Center.
+    description: One row per examined participant aged 18 and older who was eligible for the depression screener,
+      which interviewers asked at the MEC (CAPI); participants who needed a proxy weren't asked. NCHS releases 12-17-year-olds'
+      answers only through its Research Data Center.
     design:
       weights:
       - WTMECPRP
@@ -219,8 +220,8 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMECPRP), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: 'NCHS (P_DPQ): "The examination sample weights in the demographic data file should be used": WTMECPRP.
+        The strata and PSUs are in the demographics file too; join on SEQN.'
   - id: bmx
     label: Body measures (examination)
     sources:
@@ -242,8 +243,8 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMECPRP), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: 'NCHS (P_BMX): "The NHANES examination sample weights should be used to analyze the body measures data":
+        WTMECPRP. It, the strata and the PSUs are in the demographics file; join on SEQN.'
   - id: ghb
     label: Glycohemoglobin (laboratory)
     sources:
@@ -265,8 +266,10 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMECPRP), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: P_GHB says to use "the resulting sample weights in the demographic data file" (the special 2017-March
+        2020 weights) without naming one. The blood was drawn at the MEC, so pdt-nhanes reads WTMECPRP, the MEC
+        exam weight, as the weight to use (a judgment, 2026-11-29). The strata and PSUs are in the demographics
+        file too; join on SEQN.
 - id: 2021-2023
   label: NHANES August 2021-August 2023
   status: current
@@ -276,9 +279,11 @@ releases:
     - WTMEC2YR
     strata: SDMVSTRA
     psu: SDMVPSU
-    note: WTINT2YR for interview data and WTMEC2YR for anything measured or asked at the MEC; the MEC weight is
-      0 for participants interviewed but not examined. NCHS changed the sample design for this cycle (no oversampling
-      by race, Hispanic origin or income; oversampling by age), so some groups have fewer participants than before.
+    note: 'WTINT2YR for interview data and WTMEC2YR for anything measured or asked at the MEC; the MEC weight is
+      0 for participants interviewed but not examined. NCHS changed the sample design for this cycle: no person-level
+      oversampling by race, Hispanic origin or income, and oversampling by age group added, so some groups have
+      fewer participants and less precise estimates than before. In the data, 3,073 of 11,933 participants (26%)
+      were interviewed but not examined, against 4% in 2015-2016 and 8% in 2017-March 2020.'
   sources:
   - nhanes-2021-2023-demo-codebook
   - nhanes-2021-2023-demo-data
@@ -297,8 +302,8 @@ releases:
     - nhanes-2021-2023-demo-data
     key:
     - SEQN
-    description: 'One row per participant in the cycle, interviewed and in most cases examined: RIDSTATR
-      says which. It holds the sample weights and the variance strata and PSUs that every other file uses.'
+    description: 'One row per participant in the cycle, interviewed and in most cases examined: RIDSTATR says which.
+      It holds the sample weights and the variance strata and PSUs that every other file uses.'
   - id: dpq
     label: Depression screener (PHQ-9)
     sources:
@@ -311,9 +316,10 @@ releases:
       - SEQN
       table: demo
       description: the participant's row in the demographics file
-    description: One row per examined participant aged 18 and older who was eligible for the depression screener, asked at the MEC;
-      participants who needed a proxy or an interpreter weren't asked. NCHS releases 12-17-year-olds' answers only
-      through its Research Data Center.
+    description: One row per examined participant aged 18 and older who was eligible for the depression screener,
+      which participants answered on their own at the MEC (ACASI, new in this cycle); only participants able to
+      read and understand English or Spanish were eligible, and those who needed a proxy or an interpreter weren't
+      asked. NCHS releases 12-17-year-olds' answers only through its Research Data Center.
     design:
       weights:
       - WTMEC2YR
@@ -322,8 +328,10 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMEC2YR), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: DPQ_L names no weight; it refers to NCHS's Analytic Guidelines. DEMO_L says to use WTINT2YR or WTMEC2YR
+        "depending on the analysis". The screener was given at the MEC, and NCHS named the exam weight for it in
+        2015-2016 and 2017-March 2020, so pdt-nhanes reads WTMEC2YR as the weight to use (a judgment, 2026-11-29).
+        WTMEC2YR, the strata and the PSUs are in the demographics file; join on SEQN.
   - id: bmx
     label: Body measures (examination)
     sources:
@@ -345,8 +353,8 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: use the MEC exam weight (WTMEC2YR), which is in the demographics file, as are the strata and
-        PSUs; join on SEQN.'
+      note: 'NCHS (BMX_L): "The NHANES examination sample weights should be used to analyze the body measures data":
+        WTMEC2YR. It, the strata and the PSUs are in the demographics file; join on SEQN.'
   - id: ghb
     label: Glycohemoglobin (laboratory)
     sources:
@@ -368,7 +376,9 @@ releases:
       table: demo
       key:
       - SEQN
-      note: 'NCHS: the phlebotomy weight WTPH2YR, in this file, "should be used for analyses that use variables
-        derived from blood analytes"; it is 0 for eligible participants who gave no blood sample. The strata and
-        PSUs are in the demographics file; join on SEQN. The laboratory instrument changed during the cycle; NCHS
-        found no adjustment was needed.'
+      note: 'NCHS (GHB_L): the phlebotomy weight WTPH2YR, in this file, "should be used for analyses that use variables
+        derived from blood analytes"; it is 0 for eligible participants who gave no blood sample. In the data, 6,750
+        rows have a positive WTPH2YR and 449 have 0; 35 of the 6,750 have no LBXGH value. The strata and PSUs are
+        in the demographics file; join on SEQN. The laboratory instrument changed during the cycle (Tosoh G8 to
+        Bio-Rad D-100): in NCHS''s bridging study the Tosoh G8 read 2.3% higher on average, and NCHS didn''t adjust
+        the results; the file doesn''t say which instrument measured each sample.'

@@ -157,9 +157,16 @@ def kind_of(name, rec):
         return "recode", measure
     if re.search(r"(status code|status|comment)$", label.strip(), re.I) or name in ("SDDSRVYR",):
         return "administrative", measure
+    if name in COMPUTED:
+        return "computed", measure
     if rec.get("questions"):
         return "response", measure
     return None, measure
+
+
+# Variables NCHS says it calculated, with its words (P_DEMO and DEMO_L; DEMO_I has "family" for "total annual family").
+COMPUTED = {"INDFMPIR": "INDFMPIR was calculated by dividing [total annual] family (or individual) income by the "
+                        "poverty guidelines specific to the survey year."}
 
 
 TARGET = re.compile(r"^(Both males and females|Males only|Females only) (\d+) YEARS - (\d+) YEARS$")
@@ -239,6 +246,13 @@ def build_record(release, table, entry, col, sources):
             lo, hi = min(nums), max(nums)
             rec["valid_range"] = {"min": int(lo) if float(lo).is_integer() else float(lo),
                                   "max": int(hi) if float(hi).is_integer() else float(hi)}
+            # Rule nhanes_top_code: a valid code above the range whose label says "and over" or "greater than or
+            # equal to" (RIDAGEYR 80, INDFMPIR 5) is the top of the range and stands for every value at or above it.
+            tops = [v["code"] for v in values if v["kind"] == "valid" and isinstance(v["code"], (int, float))
+                    and v["code"] > hi and TOP_CODE_LABEL.search(v.get("label") or "")]
+            if tops:
+                rec["valid_range"]["max"] = max(tops)
+                rec["valid_range"]["top_coded"] = True
         else:
             rec["valid_range"] = {"min": min(lo for lo, _ in printed), "max": max(hi for _, hi in printed)}
     missing = {v["code"] for v in values if v["kind"] != "valid"}
@@ -255,7 +269,10 @@ def build_record(release, table, entry, col, sources):
     if "valid_range" in rec:
         fields["valid_range"] = {"origin": "data_file", "source": sources["data"],
                                  "note": "The smallest and largest values in the data, apart from labeled codes. NCHS's "
-                                         "codebook prints the same range, rounded, as \"Range of Values\"."}
+                                         "codebook prints the same range, rounded, as \"Range of Values\". Where "
+                                         "NCHS labels a code above that range as the top code (\"80 years of age and "
+                                         "over\", \"greater than or equal to 5.00\"), the range ends at that code, "
+                                         "which stands for every value at or above it."}
     for field in ("questions", "description"):
         if field in rec:
             fields[field] = {"origin": "rule", "rule": "nhanes_question_or_description", "rule_version": RULE_VERSION,
@@ -273,7 +290,10 @@ def build_record(release, table, entry, col, sources):
                  "note": "From the name (WT... weights, SDMVSTRA and SDMVPSU, SEQN) and the codebook entry (recode, "
                          "status or comment, question, labeled codes or a range)."}
     fields["measure"] = kind_note
-    if vtype:
+    if vtype in ("computed",):
+        fields["variable_type"] = {"origin": "publisher", "source": sources["codebook"],
+                                   "note": f"NCHS's analytic notes for the file: \"{COMPUTED[rec["name"]]}\""}
+    elif vtype:
         fields["variable_type"] = kind_note
     rec["provenance"] = {"record": {"origin": "publisher", "source": sources["codebook"],
                                     "location": f"#{entry['anchor']}"},
@@ -331,63 +351,77 @@ def main():
             all_records += recs
             del frame
     write_jsonl(META / "derived" / "scale_signature.jsonl", scale_signatures(all_records, per_release=True))
-    links = build_links(all_records, spec)
+    links = build_links(all_records, spec, yaml.safe_load((ROOT / "sources.yaml").read_text())["sources"])
     write_jsonl(META / "links.jsonl", links)
     write_report(all_records, coverage, report)
     print(f"{len(all_records)} records, {len(links)} links; see build/report.md")
 
 
-LINK_RULE, LINK_RULE_VERSION = "nhanes_same_name", "0.1"
+LINK_RULE, LINK_RULE_VERSION = "nhanes_same_name", "0.2"
 
 # What NCHS's documentation says about a cycle or a file, attached to the links into that cycle as a
 # publisher's note (the documentation comparison can't show these). Read 2026-11-29.
-CYCLE_NOTES = {
-    ("2017-2020", "2021-2023", None): (
-        "DEMO_L", "NCHS's documentation for August 2021-August 2023: \"Data users are urged to proceed with caution "
-        "before combining August 2021-August 2023 with previous cycles to calculate cross sectional health estimates or "
-        "conducting trend analysis, given the 15-month period with unobserved data may include unusual patterns.\" The "
-        "cycle's sample design also changed: no oversampling by race, Hispanic origin or income."),
-    ("2017-2020", "2021-2023", "dpq"): (
-        "DPQ_L", "NCHS: in August 2021-August 2023 \"The questions were asked at the Mobile Examination Center (MEC) "
-        "using the Audio Computer-Assisted Personal Interview (ACASI) system. In previous NHANES, these questions were "
-        "administered as part of the face-to-face MEC Interview.\""),
-    ("2017-2020", "2021-2023", "ghb"): (
-        "GHB_L", "NCHS: the laboratory instrument changed during August 2021-August 2023 (Tosoh G8 to Bio-Rad D-100); "
-        "a bridging study found no substantial difference, so the results weren't adjusted."),
-}
+# Notes from NCHS's documentation on changes a codebook entry doesn't show, keyed by (from cycle, to cycle, file,
+# variable names or None for every variable of the file but SEQN).
+TOP_CODE_LABEL = re.compile(r"\b(and|or) (over|older|more|above)\b|greater than or equal", re.I)
+DPQ_ITEMS = tuple(f"DPQ{i:03d}" for i in range(10, 110, 10))
+CYCLE_NOTES = [
+    ("2017-2020", "2021-2023", "dpq", DPQ_ITEMS,
+     "NCHS changed how the screener was given. P_DPQ: \"The questions were asked at the Mobile Examination Center "
+     "(MEC), by trained interviewers, using the Computer-Assisted Personal Interview (CAPI) system as part of the MEC "
+     "interview.\" DPQ_L: \"The "
+     "questions were asked at the Mobile Examination Center (MEC) using the Audio Computer-Assisted Personal Interview "
+     "(ACASI) system.\" DPQ_L also restricts eligibility to participants \"able to understand and read English or "
+     "Spanish\" and excludes those who needed an interpreter; P_DPQ excludes only those who needed a proxy. The "
+     "codebook entries don't show either change."),
+    ("2017-2020", "2021-2023", "ghb", ("LBXGH",),
+     "GHB_L: the laboratory instrument changed during August 2021-August 2023, from the Tosoh G8 to the Bio-Rad D-100. "
+     "In NCHS's bridging study of 201 samples, the Tosoh G8 read 2.3% higher on average (correlation 0.999), and NCHS "
+     "didn't adjust the results. The file doesn't say which instrument measured each sample."),
+]
+SEQN_NOTE = ("SEQN numbers participants within a cycle, and no SEQN value occurs in two cycles (checked in the data, "
+             "2026-11-29: 83732-93702 in 2015-2016, 109263-124822 in 2017-2020, 130378-142310 in 2021-2023). The link "
+             "connects the variable, not participants: no one is followed from one cycle to the next.")
 
 
-def build_links(records, spec):
-    """Rule nhanes_same_name: links a variable to the variable with the same name in the same file of the next
-    cycle, and compares their codebook entries with the shared library's comparison (label, question text, who is
-    included, codes and their labels, range). NCHS keeps a variable's name across cycles but publishes no crosswalk;
-    the shared name is the basis for the link, and every difference found is listed as a change."""
+def build_links(records, spec, sources):
+    """Rule nhanes_same_name: links a variable to the variable with the same name in the same file of the latest
+    earlier cycle that has it, and compares their codebook entries with the shared library's comparison (label,
+    question text, who is included, codes and their labels, range). NCHS keeps a variable's name across cycles but
+    publishes no crosswalk; the shared name is the basis for the link, and every difference found is listed as a
+    change."""
     order = list(spec["releases"])
     by = {(r["release"], r["table"], r["name"]): r for r in records}
+    url = {s["id"]: s["url"] for s in sources}
     links = []
-    for a_rel, b_rel in zip(order, order[1:]):
-        for (rel, table, name), a in sorted(by.items()):
-            if rel != a_rel or (b_rel, table, name) not in by:
-                continue
-            b = by[(b_rel, table, name)]
-            relations = link_relations(compare_pair(a, b))
-            ref = lambda r: {"release": r["release"], "table": table, "name": name}
-            link = {"from": ref(a), "to": ref(b), "relations": relations,
-                    "origin": {"origin": "rule", "rule": LINK_RULE, "rule_version": LINK_RULE_VERSION,
-                               "source": f"nhanes-{b_rel}-{table}-codebook",
-                               "note": f"NCHS keeps a variable's name from one cycle to the next but publishes no "
-                                       f"crosswalk, so the rule links the variables with the same name in the {a_rel} "
-                                       f"and {b_rel} {table.upper()} codebooks, then compares their entries (label, "
-                                       "question text, who is included, codes and their labels, range). Every "
-                                       "difference found is listed as a change; the shared name is the basis for the "
-                                       "link, not that the entries match."}}
-            notes = [CYCLE_NOTES[k] for k in ((a_rel, b_rel, None), (a_rel, b_rel, table)) if k in CYCLE_NOTES]
-            if notes:
-                link["note"] = " ".join(text for _, text in notes)
-                link["evidence"] = [{"citation": f"NCHS, NHANES {b_rel} documentation for {doc}",
-                                     "url": f"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/{doc}.htm"}
-                                    for doc, _ in notes]
-            links.append(link)
+    for (b_rel, table, name), b in sorted(by.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1], kv[0][2])):
+        earlier = [r for r in order[:order.index(b_rel)] if (r, table, name) in by]
+        if not earlier:
+            continue
+        a_rel = earlier[-1]
+        a = by[(a_rel, table, name)]
+        relations = link_relations(compare_pair(a, b))
+        ref = lambda r: {"release": r["release"], "table": table, "name": name}
+        gap = order[order.index(a_rel) + 1:order.index(b_rel)]
+        link = {"from": ref(a), "to": ref(b), "relations": relations,
+                "origin": {"origin": "rule", "rule": LINK_RULE, "rule_version": LINK_RULE_VERSION,
+                           "source": f"nhanes-{b_rel}-{table}-codebook",
+                           "note": f"NCHS keeps a variable's name from one cycle to the next but publishes no "
+                                   f"crosswalk, so the rule links the variables with the same name in the {a_rel} "
+                                   f"and {b_rel} {table.upper()} codebooks"
+                                   + (f" ({name} isn't in the {', '.join(gap)} file)" if gap else "")
+                                   + ", then compares their entries (label, question text, who is included, codes "
+                                   "and their labels, range). Every difference found is listed as a change; the "
+                                   "shared name is the basis for the link, not that the entries match."}}
+        notes = [text for f, t, tab, names, text in CYCLE_NOTES if (f, t, tab) == (a_rel, b_rel, table)
+                 and name in names]
+        if name == "SEQN":
+            notes.append(SEQN_NOTE)
+        if notes:
+            link["note"] = " ".join(notes)
+            link["evidence"] = [{"citation": f"NCHS, NHANES {rel} documentation of the {table.upper()} file",
+                                 "url": url[f"nhanes-{rel}-{table}-codebook"]} for rel in (a_rel, b_rel)]
+        links.append(link)
     return links
 
 

@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "f20db27ebf771de9e83276bb623234cd7253c1f7a483cd6bea494bf6b4639960",
+ "inputs_sha256": "fac502ca52013986053a9e2b4d80504aa059395f7a3a4e1e1532b8fe9f7af557",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nhanes",
  "max_tokens": 20000,
@@ -29,7 +29,7 @@
      "path": "shards/table/2015-2016-demo.jsonl",
      "form": "jsonl",
      "variables": 47,
-     "tokens": 16134
+     "tokens": 16170
     },
     {
      "path": "shards/table/2015-2016-demo.txt",
@@ -165,7 +165,7 @@
      "path": "shards/table/2017-2020-demo.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 9019
+     "tokens": 9050
     },
     {
      "path": "shards/table/2017-2020-demo.txt",
@@ -301,7 +301,7 @@
      "path": "shards/table/2021-2023-demo.jsonl",
      "form": "jsonl",
      "variables": 27,
-     "tokens": 8570
+     "tokens": 8606
     },
     {
      "path": "shards/table/2021-2023-demo.txt",
@@ -464,8 +464,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 110,
-   "tokens": 4280
+   "variables": 105,
+   "tokens": 4104
   }
  ]
 }
