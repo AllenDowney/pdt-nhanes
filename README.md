@@ -12,7 +12,7 @@ NCHS's survey of the health and nutrition of the US civilian noninstitutionalize
 
 ## Terms of use
 
-The terms are at https://www.cdc.gov/nchs/policy/data-user-agreement.html. Allen Downey reviewed the terms on 2026-11-20: the metadata, the documentation and the common-format data ship, with this notice:
+The NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html) limits use to statistical reporting and analysis and forbids any attempt to identify anyone. NHANES's citation page says federal data and materials "are in the public domain and may be reproduced without permission", and CDC's policy on its materials (https://www.cdc.gov/other/agencymaterials.html) sets the conditions: credit the agency, no implied endorsement, no change to the content, and say it's free from the agency. The metadata, the documentation and the common-format data ship (decided 2026-11-20; the basis reviewed 2026-11-29), with this notice:
 
 > Source: National Center for Health Statistics, National Health and Nutrition Examination Survey, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
 
