@@ -347,6 +347,7 @@ def main():
                 rec, rep = build_record(release, table, entry, frame[cols[name]], sources)
                 recs.append(rec)
                 report += rep
+            comment_targets(recs, sources)
             write_jsonl(META / "releases" / release / table / "variables.jsonl", recs)
             all_records += recs
             del frame
@@ -423,6 +424,21 @@ def build_links(records, spec, sources):
                                  "url": url[f"nhanes-{rel}-{table}-codebook"]} for rel in (a_rel, b_rel)]
         links.append(link)
     return links
+
+
+def comment_targets(recs, sources):
+    """Rule nhanes_comment_target: a body-measures comment code BMI... ("Weight Comment") comments on the measurement
+    with the same name after BMX (BMIWT on BMXWT), in the same file."""
+    names = {r["name"] for r in recs}
+    for r in recs:
+        target = "BMX" + r["name"][3:]
+        if r["name"].startswith("BMI") and (r.get("label") or "").lower().endswith("comment") and target in names:
+            r["description"] = f"{r.get('description') or r['label']}: a comment on {target}, the measurement."
+            r["provenance"]["fields"]["description"] = {
+                "origin": "rule", "rule": "nhanes_comment_target", "rule_version": RULE_VERSION,
+                "source": sources["codebook"],
+                "note": "NCHS's English Text, with the measurement it comments on: the variable whose name has BMX "
+                        "for BMI (BMIWT, \"Weight Comment\", and BMXWT, \"Weight (kg)\")."}
 
 
 def write_jsonl(path, records):
