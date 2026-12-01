@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.9",
- "inputs_sha256": "4ab54242b390bb3c6971ac3672cc021f6d6db4f0bb756fad36f45fbd911e271b",
- "generator_sha256": "66a2234668c0ed9c3571650d832d9a37d624782b219ce67d24fcb7c8c2df62b0",
+ "pdt_version": "0.2.15",
+ "inputs_sha256": "8027e8ea74f44cf52a0b0e96a3437d4beb713f135e1b69526e6d278117cd5836",
+ "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
  "dataset": "nhanes",
  "max_tokens": 20000,
  "shards": [
@@ -97,7 +97,7 @@
      "path": "shards/table/2015-2016-bmx.jsonl",
      "form": "jsonl",
      "variables": 26,
-     "tokens": 7042
+     "tokens": 7043
     },
     {
      "path": "shards/table/2015-2016-bmx.txt",
@@ -137,7 +137,7 @@
      "path": "shards/table/2015-2016-ghb.txt",
      "form": "txt",
      "variables": 2,
-     "tokens": 172
+     "tokens": 173
     }
    ]
   },
@@ -273,7 +273,7 @@
      "path": "shards/table/2017-2020-ghb.txt",
      "form": "txt",
      "variables": 2,
-     "tokens": 172
+     "tokens": 173
     }
    ]
   },
@@ -449,7 +449,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 5155
+     "tokens": 5156
     },
     {
      "path": "shards/scale/yes-no.txt",
@@ -467,5 +467,12 @@
    "variables": 105,
    "tokens": 4193
   }
+ ],
+ "using": [
+  "USING.md",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/data-problem.yml",
+  ".github/ISSUE_TEMPLATE/link-problem.yml",
+  ".github/ISSUE_TEMPLATE/request.yml"
  ]
 }

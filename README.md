@@ -18,6 +18,8 @@ The NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreemen
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum: NCHS posts each file's data (`.xpt`, SAS transport) and its codebook (`.htm`) at wwwn.cdc.gov without registration. `make download ARGS=--accept-terms` fetches them; the NCHS agreement page has to be saved from a browser.
 
 ## How to use the metadata
