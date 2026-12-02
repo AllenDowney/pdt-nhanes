@@ -66,6 +66,7 @@ design:
     file; each release names its weights.
 releases:
 - id: 2015-2016
+  kind: wave
   label: NHANES 2015-2016
   status: current
   design:
@@ -117,6 +118,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMEC2YR, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'NCHS (DPQ_I): "The NHANES full sample 2-Year MEC Exam Weights (WTMEC2YR) should be used". WTMEC2YR,
@@ -140,6 +142,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMEC2YR, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'NCHS (BMX_I): "The NHANES examination sample weights should be used to analyze the body measures data":
@@ -163,12 +166,14 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMEC2YR, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'GHB_I names no weight: it says the strata and PSUs (SDMVSTRA, SDMVPSU) are in the demographics file
         and refers to NCHS''s Analytic Guidelines. The blood was drawn at the MEC, so pdt-nhanes reads WTMEC2YR,
         the MEC exam weight in the demographics file, as the weight to use (a judgment, 2026-11-29). Join on SEQN.'
 - id: 2017-2020
+  kind: wave
   label: NHANES 2017-March 2020 pre-pandemic
   status: current
   design:
@@ -221,6 +226,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMECPRP, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'NCHS (P_DPQ): "The examination sample weights in the demographic data file should be used": WTMECPRP.
@@ -244,6 +250,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMECPRP, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'NCHS (P_BMX): "The NHANES examination sample weights should be used to analyze the body measures data":
@@ -267,6 +274,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMECPRP, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: P_GHB says to use "the resulting sample weights in the demographic data file" (the special 2017-March
@@ -274,6 +282,7 @@ releases:
         exam weight, as the weight to use (a judgment, 2026-11-29). The strata and PSUs are in the demographics
         file too; join on SEQN.
 - id: 2021-2023
+  kind: wave
   label: NHANES August 2021-August 2023
   status: current
   design:
@@ -329,6 +338,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMEC2YR, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: DPQ_L names no weight; it refers to NCHS's Analytic Guidelines. DEMO_L says to use WTINT2YR or WTMEC2YR
@@ -354,6 +364,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [WTMEC2YR, SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'NCHS (BMX_L): "The NHANES examination sample weights should be used to analyze the body measures data":
@@ -377,6 +388,7 @@ releases:
       strata: SDMVSTRA
       psu: SDMVPSU
       table: demo
+      table_holds: [SDMVSTRA, SDMVPSU]
       key:
       - SEQN
       note: 'NCHS (GHB_L) added WTPH2YR because phlebotomy nonresponse differed by age group and race/ethnicity

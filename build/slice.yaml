@@ -11,3 +11,41 @@ releases:
     files: {demo: P_DEMO, dpq: P_DPQ, bmx: P_BMX, ghb: P_GHB}
   "2021-2023":
     files: {demo: DEMO_L, dpq: DPQ_L, bmx: BMX_L, ghb: GHB_L}
+
+# Roles (STANDARD §4.1) that rule nhanes_role can't read from the codebook entry: the variables NCHS derives or
+# reports without a question, and computed body measures. By hand (Claude, PublicDataToolkit Task 82, 2026-12-02),
+# with NCHS's words from the files' analytic notes (DEMO_I, P_DEMO, DEMO_L, BMX_L) or, where NCHS says nothing,
+# the reading marked so.
+roles:
+  RIAGENDR: {role: answer, note: "the participant's gender, reported in the screener"}
+  RIDAGEYR: {role: recode, note: "NCHS: \"RIDAGEYR was calculated based on the participant's date of birth\""}
+  RIDAGEMN: {role: recode, note: "NCHS: the age in months \"was calculated based on the imputed age in years\" when the date of birth was missing"}
+  RIDEXAGM: {role: recode, note: "the age in months at the examination; a reading: computed like RIDAGEMN"}
+  RIDEXMON: {role: administrative, note: "NCHS: \"the six-month time period when the examination was performed\""}
+  RIDEXPRG: {role: recode, note: "NCHS: \"RIDEXPRG values are based on self-reported pregnancy status and urine pregnancy test results\""}
+  DMDBORN4: {role: recode, note: "NCHS: \"country of birth was recoded into two categories\""}
+  DMDYRUSR: {role: recode, note: "NCHS: \"Responses were used to calculate the length of U.S. residency and recoded into 6 categories\""}
+  DMDYRUSZ: {role: recode, note: "length of U.S. residency, recoded into categories as DMDYRUSR"}
+  DMDYRSUS: {role: recode, note: "length of U.S. residency, recoded into categories as DMDYRUSR"}
+  DMDMARTZ: {role: recode, note: "NCHS: \"recoded from the original 6 categories to 3 categories\""}
+  DMDMARTL: {role: answer, note: "NCHS: \"The marital status question was asked of persons 14 years of age and older\"; released in its own categories"}
+  DMDHHSIZ: {role: recode, note: "NCHS: \"the number of people in the participant's household\", with 7 or more in one category"}
+  DMDFMSIZ: {role: recode, note: "NCHS: \"the number of people in the participant's family\", with 7 or more in one category"}
+  DMDHHSZA: {role: recode, note: "a count of household members by age, from the household roster; a reading"}
+  DMDHHSZB: {role: recode, note: "a count of household members by age, from the household roster; a reading"}
+  DMDHHSZE: {role: recode, note: "a count of household members by age, from the household roster; a reading"}
+  DMDHRGND: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHRAGE: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHRAGZ: {role: recode, note: "the household reference person's age, in categories; a reading"}
+  DMDHRBR4: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHREDU: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHREDZ: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHRMAR: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHRMAZ: {role: recode, note: "the household reference person's characteristic, on each participant's row; a reading"}
+  DMDHSEDU: {role: recode, note: "the reference person's spouse's characteristic, on each participant's row; a reading"}
+  DMDHSEDZ: {role: recode, note: "the reference person's spouse's characteristic, on each participant's row; a reading"}
+  INDHHIN2: {role: recode, note: "NCHS: if a household was a single family or individual, \"the reported family income was used as household income\"; otherwise combined"}
+  INDFMIN2: {role: answer, note: "NCHS: \"the total annual family income\", reported in dollar ranges"}
+  BMXBMI: {role: recode, note: "NCHS: \"BMI was calculated as weight in kilograms divided by height in meters squared\""}
+  BMDBMIC: {role: recode, note: "NCHS: the BMI category for children and adolescents, classified from BMI"}
+  BMDAVSAD: {role: recode, note: "the average of the sagittal abdominal diameter readings (BMXSAD1-4); a reading"}

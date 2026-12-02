@@ -155,7 +155,11 @@ def kind_of(name, rec):
     measure = "continuous" if rec.get("valid_range") else "categorical"
     if re.search(r"\brecode\b", text, re.I):
         return "recode", measure
-    if re.search(r"(status code|status|comment)$", label.strip(), re.I) or name in ("SDDSRVYR",):
+    # Status codes and comments, the release cycle, the interview and exam status, and the interview's language,
+    # proxy and interpreter items (SIA..., FIA..., MIA..., AIA...). "Marital status" and "Citizenship status" are
+    # answers, not status codes.
+    if (re.search(r"(status code|comment)$", label.strip(), re.I) or name in ("SDDSRVYR", "RIDSTATR")
+            or re.match(r"^(SIA|FIA|MIA|AIA)", name)):
         return "administrative", measure
     if name in COMPUTED:
         return "computed", measure
@@ -167,6 +171,28 @@ def kind_of(name, rec):
 # Variables NCHS says it calculated, with its words (P_DEMO and DEMO_L; DEMO_I has "family" for "total annual family").
 COMPUTED = {"INDFMPIR": "INDFMPIR was calculated by dividing [total annual] family (or individual) income by the "
                         "poverty guidelines specific to the survey year."}
+
+
+HAND_ROLES = yaml.safe_load((Path(__file__).resolve().parent / "slice.yaml").read_text()).get("roles") or {}
+ROLE_OF_TYPE = {"weight": "weight", "design": "design", "administrative": "administrative", "recode": "recode",
+                "computed": "recode", "response": "answer"}
+MEASURED_TABLES = {"bmx", "ghb"}
+
+
+def role_of(name, table, vtype, measure, hand_roles):
+    """Rule nhanes_role: the record's role (STANDARD §4.1). SEQN is the identifier; the variable type (rule
+    nhanes_variable_kind) gives weight, design, administrative, recode and answer; a measurement in the body
+    measures or laboratory file is observed. Anything else (demographics NCHS derives, BMI and other computed
+    measures) takes its role from build/slice.yaml's roles, by hand, with NCHS's words. Returns (role, how)."""
+    if name == "SEQN" or measure == "identifier":
+        return "identifier", "rule"
+    if vtype in ROLE_OF_TYPE:
+        return ROLE_OF_TYPE[vtype], "rule"
+    if name in hand_roles:
+        return hand_roles[name]["role"], "hand"
+    if table in MEASURED_TABLES and measure == "continuous":
+        return "observed", "rule"
+    return None, None
 
 
 TARGET = re.compile(r"^(Both males and females|Males only|Females only) (\d+) YEARS - (\d+) YEARS$")
@@ -295,6 +321,11 @@ def build_record(release, table, entry, col, sources):
                                    "note": f"NCHS's analytic notes for the file: \"{COMPUTED[rec["name"]]}\""}
     elif vtype:
         fields["variable_type"] = kind_note
+    # The role's provenance (rule nhanes_role, or build/slice.yaml's roles by hand, with NCHS's words) isn't
+    # recorded per record: v0.4.0's schema has no provenance field for `role` (reported to main, Task 82).
+    role, _how = role_of(rec["name"], table, vtype, measure, HAND_ROLES)
+    if role:
+        rec["role"] = role
     rec["provenance"] = {"record": {"origin": "publisher", "source": sources["codebook"],
                                     "location": f"#{entry['anchor']}"},
                          "fields": fields}
