@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.0",
- "inputs_sha256": "af2c7a94f761efd49576c157c2a60aac58fdf3ee314337372df7fe07113ac536",
- "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
+ "pdt_version": "0.4.1",
+ "inputs_sha256": "2dd68b17df5dafb695e413eb272dcba179e84ad47a5ffab49d1c2fb3dee88023",
+ "generator_sha256": "1b0ddb12c6950d0a68a5a8bd7334347977df0b736af5af0dc30ac4dfc03565a9",
  "dataset": "nhanes",
  "max_tokens": 20000,
  "shards": [
@@ -29,7 +29,7 @@
      "path": "shards/table/2015-2016-demo.jsonl",
      "form": "jsonl",
      "variables": 47,
-     "tokens": 16459
+     "tokens": 16934
     },
     {
      "path": "shards/table/2015-2016-demo.txt",
@@ -63,7 +63,7 @@
      "path": "shards/table/2015-2016-dpq.jsonl",
      "form": "jsonl",
      "variables": 11,
-     "tokens": 4416
+     "tokens": 4504
     },
     {
      "path": "shards/table/2015-2016-dpq.txt",
@@ -97,7 +97,7 @@
      "path": "shards/table/2015-2016-bmx.jsonl",
      "form": "jsonl",
      "variables": 26,
-     "tokens": 7186
+     "tokens": 7409
     },
     {
      "path": "shards/table/2015-2016-bmx.txt",
@@ -131,7 +131,7 @@
      "path": "shards/table/2015-2016-ghb.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 577
+     "tokens": 593
     },
     {
      "path": "shards/table/2015-2016-ghb.txt",
@@ -165,7 +165,7 @@
      "path": "shards/table/2017-2020-demo.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 9280
+     "tokens": 9546
     },
     {
      "path": "shards/table/2017-2020-demo.txt",
@@ -199,7 +199,7 @@
      "path": "shards/table/2017-2020-dpq.jsonl",
      "form": "jsonl",
      "variables": 11,
-     "tokens": 4417
+     "tokens": 4505
     },
     {
      "path": "shards/table/2017-2020-dpq.txt",
@@ -233,7 +233,7 @@
      "path": "shards/table/2017-2020-bmx.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 6031
+     "tokens": 6217
     },
     {
      "path": "shards/table/2017-2020-bmx.txt",
@@ -267,7 +267,7 @@
      "path": "shards/table/2017-2020-ghb.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 578
+     "tokens": 594
     },
     {
      "path": "shards/table/2017-2020-ghb.txt",
@@ -301,7 +301,7 @@
      "path": "shards/table/2021-2023-demo.jsonl",
      "form": "jsonl",
      "variables": 27,
-     "tokens": 8692
+     "tokens": 8979
     },
     {
      "path": "shards/table/2021-2023-demo.txt",
@@ -335,7 +335,7 @@
      "path": "shards/table/2021-2023-dpq.jsonl",
      "form": "jsonl",
      "variables": 11,
-     "tokens": 4417
+     "tokens": 4505
     },
     {
      "path": "shards/table/2021-2023-dpq.txt",
@@ -369,7 +369,7 @@
      "path": "shards/table/2021-2023-bmx.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 6027
+     "tokens": 6212
     },
     {
      "path": "shards/table/2021-2023-bmx.txt",
@@ -403,7 +403,7 @@
      "path": "shards/table/2021-2023-ghb.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 907
+     "tokens": 931
     },
     {
      "path": "shards/table/2021-2023-ghb.txt",
@@ -449,7 +449,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 5265
+     "tokens": 5385
     },
     {
      "path": "shards/scale/yes-no.txt",

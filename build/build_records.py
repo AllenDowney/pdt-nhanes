@@ -321,11 +321,16 @@ def build_record(release, table, entry, col, sources):
                                    "note": f"NCHS's analytic notes for the file: \"{COMPUTED[rec["name"]]}\""}
     elif vtype:
         fields["variable_type"] = kind_note
-    # The role's provenance (rule nhanes_role, or build/slice.yaml's roles by hand, with NCHS's words) isn't
-    # recorded per record: v0.4.0's schema has no provenance field for `role` (reported to main, Task 82).
-    role, _how = role_of(rec["name"], table, vtype, measure, HAND_ROLES)
+    role, how = role_of(rec["name"], table, vtype, measure, HAND_ROLES)
     if role:
         rec["role"] = role
+        fields["role"] = ({"origin": "rule", "rule": "nhanes_role", "rule_version": RULE_VERSION,
+                           "source": sources["codebook"],
+                           "note": "SEQN is the identifier; the variable type gives weight, design, administrative, "
+                                   "recode and answer; a measurement in the body measures or laboratory file is observed."}
+                          if how == "rule" else
+                          {"origin": "hand", "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02",
+                           "note": HAND_ROLES[rec["name"]]["note"]})
     rec["provenance"] = {"record": {"origin": "publisher", "source": sources["codebook"],
                                     "location": f"#{entry['anchor']}"},
                          "fields": fields}
