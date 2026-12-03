@@ -334,3 +334,20 @@ sources:
   bytes: 49295
   sha256: afb178105be0b53c6e8c359df2af5037d22f22eaa41de1751294813ef2768e8f
   note: Saved with a headless browser (Playwright); quoted in dataset.yaml's terms summary.
+- id: nhanes-tutorial-weighting
+  title: NHANES Tutorials, Weighting Module (NCHS)
+  kind: other
+  format: html
+  url: https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx
+  path: data/raw/nhanes-tutorial-weighting.html
+  releases:
+  - 2015-2016
+  - 2017-2020
+  - 2021-2023
+  redistribution: ship
+  acquisition: automated
+  fetched_on: '2026-12-03'
+  bytes: 415712
+  sha256: dcef41146811a7dfd9858caef233cb379523556a5c964df64022a294c3670583
+  note: NCHS's rule for combining cycles' weights ("Constructing Weights for Combined NHANES Survey Cycles",
+    Example 5), quoted in dataset.yaml's pooling.

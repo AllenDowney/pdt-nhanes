@@ -50,6 +50,15 @@ terms:
     data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html):
     the data may be used only for statistical reporting and analysis, and users must not attempt to identify any
     person or link the data to identifiable data.'
+pooling:
+  text: '"When combining two or more two-year cycles from 2001-2002 onward, new multi-year sample weights can be
+    computed by simply dividing the two-year sample weights by the number of two-year cycles in the analysis." The
+    2017-March 2020 pre-pandemic file covers 3.2 years, so combining it with 2015-2016 gives a 5.2-year weight:
+    WTMEC2YR times 2/5.2 for 2015-2016 and WTMECPRP times 3.2/5.2 for 2017-March 2020; the same structure applies to
+    the interview weights. NCHS also asks analysts to "exercise caution when combining August 2021-August 2023 with
+    earlier cycles": a 1.5-year gap separates it from the pre-pandemic cycle, and the pandemic fell in between.'
+  source: nhanes-tutorial-weighting
+  location: '"When and How to Construct Weights When Combining Survey Cycles" and Example 5'
 dimensions:
   wave:
     label: cycle
